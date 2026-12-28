@@ -413,7 +413,7 @@ We'd modify [[HTML]]'s centralized definition of {{Document}} as follows:
   };
 </pre>
 
-The <dfn attribute for="Document">onprerenderingchange</dfn> attribute is an [=event handler IDL attribute=] corresponding to the <dfn event for="Document">prerenderingchange</dfn> [=event handler event type=]. (We would update the corresponding table in [[HTML]], which currently only contains {{Document/onreadystatechange}}.)
+The <dfn attribute for="Document">onprerenderingchange</dfn> attribute is an [=event handler IDL attribute=] corresponding to the <dfn event for="Document">prerenderingchange</dfn> [=event handler event type=]. (We would add this handler to the same table in [[HTML]] as {{Document/onreadystatechange}}.)
 
 As is customary for [[HTML]], the definition of {{Document/prerendering}} would be located in another section of the spec; we'd place it in the new section introduced below:
 
@@ -1186,7 +1186,7 @@ Add {{[DelayWhilePrerendering]}} to {{Navigator/requestMediaKeySystemAccess()}}.
 
 <h4 id="autoplay-patch">Media Autoplay</h4>
 
-Modify the [=playing the media resource=] section to indicate that the the [=current playback position=] of a	{{HTMLMediaElement}} must increase monotonically only when the {{Document}} is not {{Document/prerendering}}.
+Modify the [=playing the media resource=] section to indicate that the [=current playback position=] of a {{HTMLMediaElement}} must increase monotonically only when the {{Document}} is not {{Document/prerendering}}.
 
 <h4 id="media-capture-patch">Media Capture and Streams</h4>
 
