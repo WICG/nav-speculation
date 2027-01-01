@@ -1207,12 +1207,12 @@ The {{AudioContext}} is never [=allowed to start=] while prerendering.
 
 Also modify {{AudioContext/AudioContext()}} constructor steps to have the following step before returning the constructed object.
 
-1. Else if |context| is not [=allow to start=] only due to the prerendering, then append the following steps to |context|'s [=Document/post-prerendering activation steps list=].
+1. Else if |context| is not [=allowed to start=] only due to the prerendering, then append the following steps to |context|'s [=Document/post-prerendering activation steps list=].
   1. Set the [=[[control thread state]]=] on |context| to [=running=].
   1. [=Queue a control message=] to resume |context|.
 
 <p class="note">
-Developers might call {{AudioContext/resume()}} while prerendering. In that case, the context is not [=allow to start=], and appends a {{Promise}} to [=[[pending resume promises]]=].
+Developers might call {{AudioContext/resume()}} while prerendering. In that case, the context is not [=allowed to start=], and appends a {{Promise}} to [=[[pending resume promises]]=].
 The {{Promise}} will be resolved in the activation steps above.
 </p>
 
